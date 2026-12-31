@@ -3,14 +3,221 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Loading Bar</title>
-  <link rel="stylesheet" href="style.css">
+  <meta name="description" content="Interactive Animated Loading Bar studio featuring customizable progress styles, color themes, speed controls, keyboard shortcuts, and live CSS/HTML code export.">
+  <title>Animated Loading Bar — Interactive Progress Studio</title>
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+  <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer">
+  <link rel="stylesheet" href="assets/css/style.css">
 </head>
 <body>
-  <div class="loading-wrapper">
-    <div class="loading-text">Loading...</div>
-    <div class="loading-bar"></div>
+  <div class="app-shell">
+    <header class="app-header">
+      <div class="brand">
+        <div class="brand-icon" aria-hidden="true">
+          <i class="fa-solid fa-bars-progress"></i>
+        </div>
+        <div>
+          <h1>Animated Loading Bar</h1>
+          <p class="subtitle">Interactive CSS &amp; JavaScript Progress Studio</p>
+        </div>
+      </div>
+      <div class="header-actions">
+        <button type="button" id="shortcutsBtn" class="btn btn-ghost" aria-haspopup="dialog" aria-controls="shortcutsModal">
+          <i class="fa-regular fa-keyboard" aria-hidden="true"></i>
+          <span>Shortcuts</span>
+        </button>
+        <!-- <a href="https://github.com/rrrsahil/Animated_Loading_Bar" target="_blank" rel="noopener noreferrer" class="btn btn-ghost" aria-label="View repository on GitHub">
+          <i class="fa-brands fa-github" aria-hidden="true"></i>
+          <span>GitHub</span>
+        </a> -->
+      </div>
+    </header>
+
+    <main class="main-grid">
+      <!-- Live Preview Stage -->
+      <section class="card preview-card" aria-labelledby="previewHeading">
+        <div class="card-header">
+          <h2 id="previewHeading">
+            <i class="fa-solid fa-display" aria-hidden="true"></i>
+            Live Preview
+          </h2>
+          <span id="statusBadge" class="status-badge is-running" aria-live="polite">
+            <i class="fa-solid fa-circle-notch fa-spin" aria-hidden="true"></i>
+            <span>Running</span>
+          </span>
+        </div>
+
+        <div class="preview-stage">
+          <div class="loading-wrapper">
+            <div class="loading-meta">
+              <span id="loadingLabel" class="loading-text">Loading...</span>
+              <span id="loadingPercent" class="loading-percent" aria-live="polite">0%</span>
+            </div>
+
+            <div
+              id="loadingBar"
+              class="loading-bar style-determinate theme-indigo"
+              role="progressbar"
+              aria-label="Animated loading progress"
+              aria-valuemin="0"
+              aria-valuemax="100"
+              aria-valuenow="0"
+            >
+              <div id="loadingFill" class="loading-fill"></div>
+            </div>
+
+            <p id="stageHint" class="stage-hint">
+              Smooth determinate progress with animated shimmer
+            </p>
+          </div>
+        </div>
+
+        <div class="playback-bar">
+          <div class="playback-buttons">
+            <button type="button" id="playPauseBtn" class="btn btn-primary">
+              <i class="fa-solid fa-pause" aria-hidden="true"></i>
+              <span>Pause</span>
+            </button>
+            <button type="button" id="restartBtn" class="btn btn-secondary">
+              <i class="fa-solid fa-rotate-right" aria-hidden="true"></i>
+              <span>Restart</span>
+            </button>
+            <button type="button" id="completeBtn" class="btn btn-secondary">
+              <i class="fa-solid fa-forward-step" aria-hidden="true"></i>
+              <span>Complete</span>
+            </button>
+          </div>
+
+          <div class="quick-jumps" role="group" aria-label="Jump to percentage">
+            <button type="button" class="chip-btn" data-jump="0">0%</button>
+            <button type="button" class="chip-btn" data-jump="25">25%</button>
+            <button type="button" class="chip-btn" data-jump="50">50%</button>
+            <button type="button" class="chip-btn" data-jump="75">75%</button>
+            <button type="button" class="chip-btn" data-jump="100">100%</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- Customization Controls -->
+      <section class="card controls-card" aria-labelledby="controlsHeading">
+        <div class="card-header">
+          <h2 id="controlsHeading">
+            <i class="fa-solid fa-sliders" aria-hidden="true"></i>
+            Customize
+          </h2>
+        </div>
+
+        <div class="control-group">
+          <span class="control-label">Animation Style</span>
+          <div class="style-grid" role="radiogroup" aria-label="Animation Style">
+            <button type="button" class="option-btn is-active" data-style="determinate" aria-pressed="true">
+              <i class="fa-solid fa-gauge-high" aria-hidden="true"></i>
+              <span>Smooth</span>
+            </button>
+            <button type="button" class="option-btn" data-style="indeterminate" aria-pressed="false">
+              <i class="fa-solid fa-wave-square" aria-hidden="true"></i>
+              <span>Pulse</span>
+            </button>
+            <button type="button" class="option-btn" data-style="striped" aria-pressed="false">
+              <i class="fa-solid fa-bars-staggered" aria-hidden="true"></i>
+              <span>Striped</span>
+            </button>
+            <button type="button" class="option-btn" data-style="segmented" aria-pressed="false">
+              <i class="fa-solid fa-ellipsis" aria-hidden="true"></i>
+              <span>Blocks</span>
+            </button>
+            <button type="button" class="option-btn" data-style="neon" aria-pressed="false">
+              <i class="fa-solid fa-bolt" aria-hidden="true"></i>
+              <span>Neon</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="control-group">
+          <span class="control-label">Color Theme</span>
+          <div class="theme-grid" role="radiogroup" aria-label="Color Theme">
+            <button type="button" class="theme-btn is-active" data-theme="indigo" aria-pressed="true">
+              <span class="swatch swatch-indigo" aria-hidden="true"></span>
+              <span>Indigo</span>
+            </button>
+            <button type="button" class="theme-btn" data-theme="emerald" aria-pressed="false">
+              <span class="swatch swatch-emerald" aria-hidden="true"></span>
+              <span>Emerald</span>
+            </button>
+            <button type="button" class="theme-btn" data-theme="coral" aria-pressed="false">
+              <span class="swatch swatch-coral" aria-hidden="true"></span>
+              <span>Sunset</span>
+            </button>
+            <button type="button" class="theme-btn" data-theme="cyan" aria-pressed="false">
+              <span class="swatch swatch-cyan" aria-hidden="true"></span>
+              <span>Cyan</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="control-group">
+          <div class="label-row">
+            <label for="speedRange" class="control-label">Animation Speed</label>
+            <span id="speedValue" class="value-pill">1.0x</span>
+          </div>
+          <input id="speedRange" type="range" min="0.5" max="3" step="0.25" value="1" class="range-input">
+        </div>
+
+        <div class="control-group">
+          <label for="customLabelInput" class="control-label">Status Message</label>
+          <div class="input-with-icon">
+            <i class="fa-solid fa-pen" aria-hidden="true"></i>
+            <input id="customLabelInput" type="text" maxlength="40" value="Loading..." placeholder="Enter loading text...">
+          </div>
+        </div>
+      </section>
+
+      <!-- Live Code Export -->
+      <section class="card code-card" aria-labelledby="codeHeading">
+        <div class="card-header">
+          <h2 id="codeHeading">
+            <i class="fa-solid fa-code" aria-hidden="true"></i>
+            CSS &amp; HTML Snippet
+          </h2>
+          <button type="button" id="copyCodeBtn" class="btn btn-secondary btn-sm">
+            <i class="fa-regular fa-copy" aria-hidden="true"></i>
+            <span>Copy Snippet</span>
+          </button>
+        </div>
+        <pre class="code-block"><code id="codePreview"></code></pre>
+      </section>
+    </main>
+
+    <footer class="app-footer">
+      <p>&copy; 2026 Alok Pandit &bull; Released under the MIT License</p>
+    </footer>
   </div>
+
+  <!-- Keyboard Shortcuts Modal -->
+  <div id="shortcutsModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="shortcutsTitle" hidden>
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3 id="shortcutsTitle">
+          <i class="fa-regular fa-keyboard" aria-hidden="true"></i>
+          Keyboard Shortcuts
+        </h3>
+        <button type="button" id="closeModalBtn" class="icon-close-btn" aria-label="Close shortcuts dialog">
+          <i class="fa-solid fa-xmark" aria-hidden="true"></i>
+        </button>
+      </div>
+      <ul class="shortcut-list">
+        <li><span>Play / Pause</span><kbd>Space</kbd></li>
+        <li><span>Restart Progress</span><kbd>R</kbd></li>
+        <li><span>Switch Style</span><kbd>1</kbd> – <kbd>5</kbd></li>
+        <li><span>Copy Code Snippet</span><kbd>C</kbd></li>
+        <li><span>Close Modal</span><kbd>Esc</kbd></li>
+      </ul>
+    </div>
+  </div>
+
+  <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+
+  <script src="assets/js/script.js"></script>
 </body>
 </html>
-
